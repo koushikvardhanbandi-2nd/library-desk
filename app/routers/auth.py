@@ -28,7 +28,7 @@ def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get
             status_code=status.HTTP_401_UNAUTHORIZED, 
             detail="Incorrect email or password", 
             headers={"WWW-Authenticate": "Bearer"}, 
-        ) 
+        )
     return Token(access_token=create_access_token(user.id)) 
 
 @router.get("/me", response_model=UserOut) 

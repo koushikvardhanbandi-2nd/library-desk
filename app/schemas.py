@@ -42,4 +42,13 @@ class BookOut(BaseModel):
     copies_total: int 
     copies_available: int
     
-# 
+# # ---------- loans ---------- 
+class LoanOut(BaseModel): 
+    model_config = ConfigDict(from_attributes=True) 
+    id: int 
+    user_id: int 
+    borrowed_on: date 
+    due_on: date 
+    returned_on: Optional[date] = None 
+    fine: int 
+    book: BookOut
