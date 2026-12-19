@@ -15,3 +15,6 @@ app.include_router(loans.router)
 @app.get("/health") 
 def health(): 
     return {"status": "ok"}
+
+
+app.mount("/", StaticFiles(directory="static", html=True), name="static")
